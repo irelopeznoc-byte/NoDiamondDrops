@@ -1,0 +1,6 @@
+name: NoDiamondDrops
+version: 1.7.0
+main: com.braylnz.nodiamonddrops.NoDiamondDrops
+api-version: '26.3'
+description: Bloquea diamantes nuevos y elimina los objetos de diamante tirados.
+author: Braylnz

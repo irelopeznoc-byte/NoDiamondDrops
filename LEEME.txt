@@ -1,0 +1,25 @@
+NoDiamondDrops 1.7.0 — proyecto para Paper 26.3 build 277 / Java 25
+
+IMPORTANTE: Este ZIP contiene el proyecto fuente Maven, NO un JAR compilado.
+No lo copies directamente a la carpeta plugins.
+
+Compilación:
+1. Instala JDK 25 y Maven.
+2. Abre una terminal en esta carpeta.
+3. Ejecuta: mvn clean package
+4. El JAR quedará en target/NoDiamondDrops-1.7.0.jar
+5. Haz copia de seguridad del servidor, apágalo y sustituye el plugin anterior.
+
+Comportamiento:
+- No genera drops de mineral de diamante.
+- Cancela aparición de objetos DIAMOND en el mundo.
+- Cancela drops de diamantes de jugadores y entidades.
+- Limpia cada segundo los diamantes tirados que ya existían al iniciar.
+- No recorre ni modifica inventarios, cofres, barriles ni ender chests.
+
+NOTA DE PRUEBAS:
+El proyecto apunta exactamente a paper-api 26.3.build.277-stable y Java 25,
+según el log que compartió el usuario. Este entorno no pudo descargar la
+dependencia ni ejecutar Maven, por lo que el JAR no está compilado ni probado.
+El barrido periódico es una red de seguridad; implica revisar entidades Item
+en mundos cargados una vez por segundo. Probar primero en copia del servidor.
