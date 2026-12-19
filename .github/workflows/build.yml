@@ -1,1 +1,30 @@
+name: Compilar NoDiamondDrops
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Compilar plugin
+        run: mvn -B clean package
+
+      - name: Guardar JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoDiamondDrops-1.7.0
+          path: target/NoDiamondDrops-1.7.0.jar
