@@ -1,3 +1,4 @@
+
 package com.braylnz.nodiamonddrops;
 
 import org.bukkit.Material;
@@ -30,7 +31,7 @@ public final class NoDiamondDrops extends JavaPlugin implements Listener {
             );
         }, 1L, 20L);
 
-        getLogger().info("NoDiamondDrops 1.7.0 activado correctamente.");
+        getLogger().info("NoDiamondDrops 1.7.1 activado correctamente.");
     }
 
     @Override
@@ -51,17 +52,19 @@ public final class NoDiamondDrops extends JavaPlugin implements Listener {
         }
     }
 
+    // Elimina diamantes nuevos al aparecer en el mundo.
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onItemSpawn(ItemSpawnEvent event) {
         if (event.getEntity().getItemStack().getType() == Material.DIAMOND) {
-            event.setCancelled(true);
+            event.getEntity().remove();
         }
     }
 
+    // Si el jugador tira un diamante, se elimina sin cancelar la acción.
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlayerDrop(PlayerDropItemEvent event) {
         if (event.getItemDrop().getItemStack().getType() == Material.DIAMOND) {
-            event.setCancelled(true);
+            event.getItemDrop().remove();
         }
     }
 
